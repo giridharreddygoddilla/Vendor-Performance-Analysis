@@ -1,0 +1,18 @@
+{
+  "period_start": "2024-01-01",
+  "period_end_exclusive": "2025-01-01",
+  "observed_purchase_date_range": [
+    "2024-01-01",
+    "2024-12-31"
+  ],
+  "observed_sales_date_range": [
+    "2024-01-01",
+    "2024-12-31"
+  ],
+  "sales_available": true,
+  "sales_reaches_period_boundaries": true,
+  "purchase_completeness_certified": false,
+  "summary_file": "vendor_sales_summary.csv",
+  "summary_rows": 11550,
+  "notes": "Purchase totals are observed, not certified complete. COGS uses reference purchase prices; amounts exclude unallocated freight and separate tax adjustments. Invoice period is by PODate, purchases by ReceivingDate."
+}

@@ -2,6 +2,8 @@
 from contextlib import closing
 from datetime import date, timedelta
 import json
+import logging
+import time
 from pathlib import Path
 import sqlite3
 
@@ -188,4 +190,18 @@ def build_summary(database=DATABASE, output=OUTPUT):
 
 
 if __name__ == "__main__":
-    build_summary()
+    logs = ROOT / "logs"
+    logs.mkdir(exist_ok=True)
+    logging.basicConfig(
+        filename=logs / "get_vendor_summary.log",
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s"
+    )
+    start = time.time()
+    logging.info("Creating vendor summary for %s to %s (exclusive)", START, END)
+    try:
+        summary = build_summary()
+        logging.info("Summary complete: %s rows, %.2f seconds", len(summary), time.time() - start)
+    except Exception:
+        logging.exception("Summary generation failed")
+        raise

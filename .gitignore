@@ -1,10 +1,9 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-*.csv
-*.db
-*.sqlite
-*.log
-logs/
-data/raw/
-data/processed/
+
+data/raw/*.csv
+data/processed/*.csv
+data/inventory.db
+data/inventory.db-*
+logs/*.log
