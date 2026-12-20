@@ -1,209 +1,202 @@
-# Vendor Performance Analysis
+<div align="center">
 
-End-to-end retail vendor, procurement and inventory analytics using Python, SQL (SQLite), pandas and statistical analysis, with an interactive Power BI dashboard in development.
+# 📊 Vendor Performance Analysis
 
-**Analysis period:** January–December 2024
+### End-to-End Retail & Supply Chain Analytics
 
-## Project overview
+*Transforming 15.6M+ retail records into actionable insights on supplier performance, profitability, procurement and inventory management.*
 
-This project transforms over **15.6 million retail source records** into a reusable vendor–product analytical dataset. It examines supplier contribution, estimated profitability, procurement concentration, inventory investment, demand patterns and supplier operations to support commercial and supply chain decisions.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-0A66C2?style=for-the-badge)
+![Period](https://img.shields.io/badge/Period-2024-black?style=for-the-badge)
 
-| Key metric | Result |
-| --- | ---: |
-| Source records ingested | 15,646,659 |
-| Vendor–brand combinations | 11,550 |
-| Observed sales revenue | $452.06M |
-| Units sold | 32,917,876 |
-| Observed purchase expenditure | ~$321.90M |
-| Estimated gross profit (known-cost rows only) | ~$138.27M |
-| Known estimated closing inventory value | $55.43M |
-| Average reconciled receipt lead time | 9.9 days |
-| Vendor-invoice freight | $1.57M |
+</div>
 
-Results come from the successful local 2024 data run and saved notebook outputs. Estimated financial metrics use reference purchase costs, not audited accounting costs. Purchase completeness has not been independently certified.
+## 1. 📌 Project Overview
 
-## Business questions
+An end-to-end data analytics project evaluating retail vendor performance, product profitability, purchasing expenditure, inventory investment and supplier operations for **January–December 2024**.
 
-- Which suppliers and products generate the most revenue, and how concentrated is procurement spending?
-- Which products warrant pricing, promotion or assortment reviews?
-- How does observed purchase volume relate to unit purchase cost?
-- Which products account for most revenue and closing inventory investment?
-- How do sales vary across months and quarters?
-- Which suppliers warrant receipt lead-time or freight-cost reviews?
-- Is there statistical evidence of a difference in estimated margins between high- and low-sales groups?
+The project integrates six datasets containing **15,646,659 records** into a structured analytical summary of **11,550 vendor–brand combinations**, using Python, SQL, statistical analysis and Power BI to support commercial and supply chain decisions.
 
-## Key findings and recommendations
+## 2. 🖼️ Dashboard Design Preview
 
-| Finding | Business recommendation |
-| --- | --- |
-| The ten largest vendor-name groups by sales generate 64.99% of revenue; the ten largest by purchasing account for 65.33% of observed purchase spend. | Review supplier dependency and supply continuity. |
-| 139 product-description groups meet the project's low-sales and high-margin screening criteria. | Validate demand and availability, then test targeted promotions. |
-| Mean unit purchase cost is $41.42 in the small-volume group and $11.23 in the large-volume group (72.9% lower). | Compare matched products and contract terms before attributing the difference to quantity discounts. |
-| Class A represents 13.69% of vendor–brand rows and 80.01% of positive revenue. | Prioritize the availability of high-contribution products. |
-| Non-positive-revenue rows hold approximately $415K of known closing stock value. | Investigate non-selling stock without assuming obsolescence. |
-| Q4 revenue is $131.06M, approximately 49.4% above Q1. | Review replenishment ahead of peak demand; use additional years to establish seasonal patterns. |
-| 4,207 of 5,543 order candidates meet the receipt reconciliation rules (75.90%). | Investigate mismatches and monitor lead-time distributions. |
-| Overall invoice freight is approximately 0.50% of invoice spend. | Compare normalized freight rates and shipment characteristics, rather than absolute freight alone. |
+![Vendor Performance Dashboard](dashboard/Dashboard_Preview.webp)
 
-**Statistical result:** A Welch t-test of profitable high- and low-sales vendor–brand rows detects a small margin difference (p ≈ 0.00000119). A complementary test at the distinct-vendor level using revenue-weighted margins does not detect a statistically significant difference (p ≈ 0.569). The evidence does not establish that lower-sales suppliers are inherently more profitable.
+The Power BI report provides an interactive view of financial KPIs, supplier rankings, revenue concentration, ABC classification, purchase costs, inventory priorities and supplier operations through vendor and product slicers.
 
-See the [full business report](reports/Business_Report.md) for detailed findings, definitions, limitations and the prioritized management action plan.
+*The image above is the dashboard design reference.*
 
-## Technology stack
+## 3. 🎯 Business Objectives
 
-- **Data ingestion and transformation:** Python, pandas, NumPy
-- **Database and querying:** SQL, SQLite
-- **Exploratory analysis:** JupyterLab, Matplotlib, Seaborn
-- **Statistical analysis:** SciPy, confidence intervals, Welch's t-test
-- **Reporting:** Markdown; Power BI dashboard in development
-- **Version control:** Git and GitHub
+- Identify leading suppliers and assess revenue and procurement concentration.
+- Evaluate product profitability and potential promotion opportunities.
+- Examine the relationship between purchase volume and unit cost.
+- Identify inventory investment and non-selling stock.
+- Analyse monthly and quarterly demand patterns.
+- Assess supplier receipt lead times and freight efficiency.
+- Test statistical differences between high-sales and low-sales groups.
 
-## Data and analytical model
+## 4. 📊 Key Findings
 
-The project uses six CSV datasets. The record counts below are from the successful local ingestion, not CSV files distributed through this repository.
+### Headline Metrics
 
-| Dataset | Records | Purpose |
-| --- | ---: | --- |
-| `begin_inventory.csv` | 206,529 | Opening inventory snapshot by store and product |
-| `end_inventory.csv` | 224,489 | Closing inventory snapshot by store and product |
-| `purchase_prices.csv` | 12,261 | Product reference and purchase pricing |
-| `purchases.csv` | 2,372,474 | Purchase receipts, quantities and spend |
-| `sales.csv` | 12,825,363 | Sales transactions, quantities and revenue |
-| `vendor_invoice.csv` | 5,543 | Vendor purchase orders, invoice amounts and freight |
-| **Total** | **15,646,659** | |
+| Total Sales | Purchase Spend | Est. Gross Profit | Known Closing Stock | Freight Cost |
+|:---:|:---:|:---:|:---:|:---:|
+| **$452.06M** | **$321.90M** | **$138.27M** | **$55.43M** | **$1.57M** |
 
-### Data availability
+### Business Insights
 
-The original CSVs, generated CSVs, SQLite database and runtime logs are intentionally excluded from Git because of their size and redistribution considerations. The notebooks contain saved results, so the analysis can be reviewed without downloading the original data.
+| Analysis | Key Finding |
+|---|---|
+| Supplier performance | Diageo North America leads sales with **$68.74M** in revenue. |
+| Sales concentration | Top 10 vendor-name groups generate **64.99%** of revenue. |
+| Procurement concentration | Top 10 purchasing groups account for **65.33%** of purchase expenditure. |
+| Pricing opportunities | **139 product-description groups** meet low-sales and high-margin screening criteria. |
+| Purchase volume | Large-volume groups have **72.9% lower average unit costs** than small-volume groups. |
+| ABC classification | **13.69%** of vendor–brand rows contribute approximately **80%** of positive revenue. |
+| Inventory risk | Approximately **$415K** in known closing stock is associated with non-selling products. |
+| Demand analysis | Q4 revenue reaches **$131.06M**, approximately **49.4% above Q1**. |
+| Supplier operations | **4,207 reconciled orders**, averaging **9.9 days** in receipt lead time. |
+| Freight efficiency | Freight expenditure represents approximately **0.50%** of invoice spend. |
 
-To reproduce the full analysis, obtain the original six datasets and place them in `data/raw/` using the exact filenames above. The full sales file is required for sales, demand and profitability analysis. The published [analysis metadata](data/processed/analysis_info.json) records the reporting period, observed date ranges and summary coverage.
+### Statistical Analysis
 
-### Pipeline
+Welch's t-test identifies a small estimated margin difference between profitable high-sales and low-sales vendor–brand rows (**p = 0.00000119**).
+
+However, a complementary supplier-level test finds insufficient evidence of a significant difference (**p = 0.5685**). These results do not establish that lower-sales suppliers are inherently more profitable.
+
+## 5. 💡 Business Recommendations
+
+- **Supplier strategy:** Review dependency on major suppliers and evaluate supply continuity.
+- **Pricing optimization:** Investigate high-margin, low-sales products for targeted promotions.
+- **Procurement:** Compare matched-product costs and supplier terms before pursuing bulk purchasing opportunities.
+- **Inventory management:** Prioritize Class A availability and investigate non-selling stock.
+- **Demand planning:** Align replenishment reviews with observed high-demand periods.
+- **Operational efficiency:** Improve purchase-order reconciliation and monitor normalized freight costs.
+
+[Explore the detailed Business Report](reports/Business_Report.md)
+
+## 6. 🔗 Power BI Data Model
+
+![Power BI Data Model](dashboard/Model_View.webp)
+
+The report uses a vendor-centred dimensional model with:
+
+- **Vendors:** Shared vendor dimension and filtering.
+- **VendorSummary:** Vendor–brand sales, purchases, profitability and inventory metrics.
+- **VendorInvoices:** Supplier-level invoice expenditure and freight.
+- **SupplierOperations:** Reconciled orders and receipt lead-time metrics.
+- **ConcentrationGroups:** Disconnected table supporting dynamic Top 10 and Others calculations.
+
+Single-direction, one-to-many relationships preserve the appropriate analytical grain and avoid duplicating supplier-level costs across product records.
+
+## 7. 🛠️ Tools & Methodology
+
+| Technology | Application |
+|---|---|
+| Python, pandas & NumPy | Data ingestion, transformation and feature engineering |
+| SQL & SQLite | Database storage, CTEs, joins and aggregation |
+| Matplotlib & Seaborn | Exploratory analysis and visualization |
+| SciPy | Confidence intervals and hypothesis testing |
+| Power BI & DAX | Interactive reporting, KPI measures and dynamic comparisons |
+| Git & GitHub | Version control and documentation |
+
+### Analytical Workflow
 
 ```mermaid
-flowchart TD
-    A["Six retail CSV datasets"] --> B["Python: chunked ingestion and validation"]
-    B --> C["SQLite: six indexed source tables"]
-    C --> D["SQL: pre-aggregation and safe joins"]
-    D --> E["Vendor–brand sales and inventory summary"]
-    D --> F["Vendor-level invoice and receipt summaries"]
-    E --> G["Jupyter: EDA and statistical testing"]
-    F --> G
-    G --> H["Business report and recommendations"]
-    E --> I["Power BI dashboard (in development)"]
-    F --> I
+flowchart LR
+    A[Raw CSV Data] --> B[Python Ingestion]
+    B --> C[SQLite Database]
+    C --> D[SQL Aggregation]
+    D --> E[EDA and Statistical Analysis]
+    E --> F[Business Insights]
+    D --> G[Power BI Dashboard]
+    E --> G
 ```
 
-Purchases and sales are aggregated to the vendor–brand level before joining. Reference prices connect by validated keys, and opening and closing inventory snapshots provide stock measures. Invoice freight and receipt metrics stay at vendor grain to avoid duplicating supplier-level amounts across products.
+## 8. 📂 Dataset Overview
 
-| Generated output | Grain / purpose |
-| --- | --- |
-| `vendor_sales_summary.csv` | One row per vendor–brand combination; observed sales and purchases, reference-cost profit and inventory metrics |
-| `vendor_invoice_summary.csv` | One row per vendor; invoice spend, invoice counts and freight |
-| `supplier_operations.csv` | One row per vendor; reconciled order counts and mean receipt lead time |
-| `analysis_info.json` | Reporting period, observed boundaries, sales availability and limitations |
+| Dataset | Records |
+|---|---:|
+| Beginning Inventory | 206,529 |
+| Ending Inventory | 224,489 |
+| Purchase Prices | 12,261 |
+| Purchases | 2,372,474 |
+| Sales | 12,825,363 |
+| Vendor Invoices | 5,543 |
+| **Total** | **15,646,659** |
 
-## Project structure
+Original datasets and generated database files are excluded from GitHub due to file size and redistribution considerations. Executed notebooks retain analytical outputs for review.
 
-The structure below shows the complete local workflow, including ignored generated files and the planned dashboard deliverables.
+## 9. 📁 Repository Structure
 
 ```text
 Vendor-Performance-Analysis/
 ├── data/
-│   ├── raw/                           # Six original CSVs (local only)
-│   ├── processed/
-│   │   ├── vendor_sales_summary.csv    # Generated locally
-│   │   ├── vendor_invoice_summary.csv
-│   │   ├── supplier_operations.csv
-│   │   └── analysis_info.json
-│   └── inventory.db                   # Generated locally
+│   ├── raw/                         # Original datasets
+│   └── processed/                   # Generated summaries
 ├── notebooks/
 │   ├── 01_Data_Exploration.ipynb
 │   └── 02_Vendor_Performance_Analysis.ipynb
 ├── scripts/
 │   ├── ingestion_db.py
 │   └── get_vendor_summary.py
-├── dashboard/                         # Planned Power BI deliverables
+├── dashboard/
 │   ├── Vendor_Performance_Dashboard.pbix
-│   └── Dashboard_Preview.png
+│   ├── Dashboard_Preview.webp
+│   └── Model_View.webp
 ├── reports/
 │   └── Business_Report.md
 ├── logs/
-│   ├── ingestion_db.log               # Generated locally
-│   └── get_vendor_summary.log
 ├── .gitignore
 ├── requirements.txt
 ├── README.md
 └── LICENSE
 ```
 
-## Reproduce the analysis
+## 10. 🚀 How to Run
 
-### 1. Clone the repository
+Clone the repository and configure the Python environment:
 
 ```cmd
 git clone https://github.com/giridharreddygoddilla/Vendor-Performance-Analysis.git
 cd Vendor-Performance-Analysis
-```
 
-### 2. Set up the Python environment (Windows Command Prompt)
-
-```cmd
 python -m venv .venv
 .venv\Scripts\activate.bat
 python -m pip install -r requirements.txt
 ```
 
-For PowerShell, activate with `.venv\Scripts\Activate.ps1`. On macOS/Linux, use `source .venv/bin/activate` after creating the environment.
-
-### 3. Prepare the input data
-
-Create `data/raw/` if it does not exist, then copy the six original CSVs into it. Keep the original filenames and column names. Ensure sufficient free disk space for the database and temporary ingestion database, and close applications that have locked the SQLite file.
-
-### 4. Build the database and analytical summaries
+Place the six original datasets in `data/raw/`, then run:
 
 ```cmd
 python scripts\ingestion_db.py
 python scripts\get_vendor_summary.py
-```
-
-Ingestion processes large CSVs in chunks, validates required columns and data types, and creates indexes for common join keys. A temporary database protects an existing database from an unsuccessful import. A successful ingestion replaces the database; summary generation replaces previous generated summaries.
-
-With the same full input data, the expected sales summary has 11,550 rows. Confirm the observed dates and sales availability in `data/processed/analysis_info.json`. If the inputs change, the results and row counts may differ.
-
-### 5. Run the notebooks
-
-```cmd
 python -m jupyterlab
 ```
 
-Select the project environment and run:
+Execute the notebooks in order:
 
-1. [01_Data_Exploration.ipynb](notebooks/01_Data_Exploration.ipynb) — inspect the tables, relationships, summary distributions, cleaning and data quality.
-2. [02_Vendor_Performance_Analysis.ipynb](notebooks/02_Vendor_Performance_Analysis.ipynb) — evaluate vendor/product performance, concentration, purchase volume, profitability, inventory, statistical tests, and the four operational business cases.
+1. [Data Exploration](notebooks/01_Data_Exploration.ipynb)
+2. [Vendor Performance Analysis](notebooks/02_Vendor_Performance_Analysis.ipynb)
 
-Run the notebooks from top to bottom. They open the SQLite database read-only and do not replace the production summary.
+Open the dashboard `.pbix` file in Power BI Desktop to explore the report.
 
-## Power BI dashboard
+For a full refresh, reconnect the generated CSV summaries and include the ABC classification and detailed supplier operations fields calculated in Notebook 02.
 
-**Status: in development.** The Python/SQL pipeline, statistical analysis and business report are complete for the observed 2024 data. The Power BI deliverable will be added after it has been built and validated in Desktop.
+## 11. ⚠️ Limitations
 
-Planned report visuals include sales and known-cost profit KPIs, supplier rankings, purchasing concentration, ABC revenue classification, inventory investment, receipt lead time and freight rates.
+- Estimated gross profit and inventory valuations use reference purchase costs, not audited accounting costs.
+- Purchase completeness has not been independently certified.
+- Purchase-volume groups represent vendor–brand totals, not individual purchase-order sizes.
+- Receipt lead time covers reconciled orders and does not measure on-time delivery.
+- Freight costs are measured at supplier level, not product level.
+- One year of demand data does not establish recurring seasonality.
+- Statistical associations do not establish causation.
 
-The dashboard will use the three generated summary CSVs, linked through a unique vendor-ID dimension. Monthly demand and ABC visuals require the corresponding computed notebook outputs or equivalent calculations; the annual summary alone does not contain monthly sales detail.
+## 12. 📄 License
 
-## Metric definitions and limitations
-
-- **Profit:** estimated gross profit uses observed sales revenue less reference purchase cost multiplied by sold units. It excludes unallocated freight and separate tax adjustments. Sales-active rows with unknown costs (48 vendor–brand rows in the recorded run) are flagged rather than assigned zero costs.
-- **Margin:** the reported mean row margin is 31.76% (unweighted across defined vendor–brand margins); it is not a revenue-weighted portfolio margin.
-- **Inventory turnover:** estimated units sold divided by average opening and closing units where snapshots and sales coverage permit. Unknown stock is not treated as zero.
-- **Freight:** invoice freight is summarized at vendor grain. Invoice totals use purchase-order dates, while purchase expenditure uses receipt dates.
-- **Lead time:** time from order date to last recorded receipt for reconciled orders. Promised delivery dates are unavailable, so it is not an on-time-delivery measure.
-- **Purchase volume:** groups represent period-level vendor–brand purchase quantities, not individual order sizes; product mix can explain differences in average cost.
-- **ABC:** classes are based on cumulative positive revenue, with non-positive revenue kept separate.
-- **Coverage and inference:** purchase and sales reach the 2024 date boundaries, but complete transaction coverage is not independently certified. One year of demand cannot establish recurring seasonality, and observed associations do not prove causation.
-
-## License and data rights
-
-Code is provided under the [MIT License](LICENSE). The underlying datasets are subject to their own source terms and are not redistributed here; obtain them from an authorized source.
-
+Licensed under the [MIT License](LICENSE). Original datasets are subject to separate data-source and redistribution permissions.
