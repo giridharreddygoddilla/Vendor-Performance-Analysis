@@ -23,7 +23,7 @@ The project transforms **15,646,659 source records** across six datasets into an
 
 ## 2. Dashboard Preview
 
-![Vendor Performance Dashboard](images/Dashboard_Preview.png)
+![Vendor Performance Dashboard](images/Vendor%20performance%20analytics%20dashboard.png)
 
 The interactive Power BI report provides a consolidated view of sales performance, estimated profitability, supplier concentration, purchase costs, ABC classification, inventory investment and supplier operations.
 
@@ -31,7 +31,7 @@ Vendor and product slicers support interactive analysis across the relevant busi
 
 *The preview illustrates the dashboard layout and reported 2024 results.*
 
-[Explore the Power BI Report](dashboard/Vendor_Performance_Dashboard.pbix)
+[Explore the Power BI Report](dashboard/Vendor%20Performance%20Analysis.pbix)
 
 ## 3. Business Objectives
 
@@ -98,7 +98,7 @@ These findings do not establish that lower-sales suppliers are inherently more p
 
 ## 6.  Power BI Data Model
 
-![Power BI Data Model](images/Model_View.png)
+![Power BI Data Model](images/medel_view.png)
 
 The report uses a vendor-centred dimensional model consisting of:
 
