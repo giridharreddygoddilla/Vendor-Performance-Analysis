@@ -15,6 +15,19 @@
 
 </div>
 
+## Procurement brief
+
+**Start the supplier review with high-revenue brands that have few substitutes.** The ten largest vendor-name groups account for 64.99% of sales. The ten largest purchasing groups account for 65.33% of spend. Compare the two lists before deciding which agreements to renegotiate.
+
+| Decision | Evidence | Next check |
+|---|---|---|
+| Prioritise inventory monitoring | 13.69% of vendor–brand rows account for about 80% of positive revenue. | Check stockouts, lead times and alternative suppliers for these rows. |
+| Review seasonal capacity | Q4 revenue reached $131.06M, 49.4% above Q1. | Compare order volumes and product mix before increasing commitments. |
+| Test bulk discounts | High-volume groups had 72.9% lower mean unit costs. | Compare identical products and include storage costs before ordering more. |
+
+The analysis groups suppliers by name. Confirm legal entities and product equivalence before using these figures in negotiations. [Read the business report](reports/Business_Report.md).
+
+
 ## 1. Project Overview
 
 An end-to-end data analytics project examining retail vendor performance, product profitability, procurement expenditure, inventory investment and supplier operations for **January–December 2024**.
